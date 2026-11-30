@@ -1,26 +1,36 @@
+from researcher import ResearcherAgent
+
+
 class CoordinatorAgent:
 
     def __init__(self):
+
         self.name = "Coordinator"
 
-    def delegate(self, task):
-        print("Coordinator received:")
+        self.researcher = ResearcherAgent()
+
+    def process(self, task):
+
+        print("\n===== COORDINATOR =====")
+        print("Received task:")
         print(task)
 
         print("\nDelegating task to Researcher...")
 
-        researcher_task = f"Research this topic: {task}"
+        result = self.researcher.process(task)
 
-        return researcher_task
+        print("\nResearcher completed the task.")
+
+        return result
 
 
 if __name__ == "__main__":
 
     coordinator = CoordinatorAgent()
 
-    task = "Research AI applications in healthcare"
+    task = "Research the impact of AI on education."
 
-    result = coordinator.delegate(task)
+    result = coordinator.process(task)
 
-    print("\nResearcher Task:")
+    print("\n===== FINAL RESULT =====")
     print(result)
